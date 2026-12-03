@@ -1,9 +1,9 @@
-// Даалгавар 2: for/while-гүй, оролтыг өөрчлөхгүй, шинэ массив буцаана
+// Даалгавар 2: давталтын оператор ашиглаагүй, оролтыг өөрчлөхгүй, шинэ массив буцаана
 export const titles = photos => photos.map(p => p.title);
 export const byPlace = (photos, place) => photos.filter(p => p.place === place);
 export const popular = (photos, min = 3) => photos.filter(p => p.likes >= min);
-export const sortByLikes = photos => [...photos].sort((a, b) => b.likes - a.likes);
-export const sortByDate = photos => [...photos].sort((a, b) => String(b.date).localeCompare(String(a.date)));
+export const sortByLikes = photos => photos.toSorted((a, b) => b.likes - a.likes);
+export const sortByDate = photos => photos.toSorted((a, b) => String(b.date).localeCompare(String(a.date)));
 export const searchTitle = (photos, q = '') => {
   const s = q.trim().toLowerCase();
   return s === '' ? [...photos] : photos.filter(p => p.title.toLowerCase().includes(s));

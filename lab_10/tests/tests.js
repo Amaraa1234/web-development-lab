@@ -27,7 +27,15 @@ test('Album.add id = max+1', () => { const a = new Album(data()); eq(a.add({ tit
 test('Album.photos гүн хуулбар', () => { const a = new Album(data()); a.photos[0].likes = 99; eq(a.find(1).likes, 5); });
 test('Album.like/remove', () => { const a = new Album(data()); eq(a.like(2), 2); eq(a.remove(1), true); eq(a.remove(1), false); });
 test('Album toJSON/from', () => { const a = new Album(data()); eq(Album.from(JSON.stringify(a)).photos, a.photos); });
-test('FeaturedAlbum like 3', () => { const f = new FeaturedAlbum(data()); eq(f.featured.length, 1); f.like(2); eq(f.featured.length, 1); f.like(2); eq(f.featured.length, 2); });
+test('FeaturedAlbum шилдэг 3', () => {
+  const f = new FeaturedAlbum([1, 2, 3, 4].map(id => ({ id, title: 'T' + id, place: 'X', date: '2026-01-01', likes: 0, tags: [] })));
+  eq(f.featured.length, 0);
+  [1, 1, 1, 2, 2, 3, 4].forEach(id => f.like(id));
+  eq(f.featured.map(p => p.id), [1, 2, 3]);
+  f.like(4); f.like(4);
+  eq(f.featured.map(p => p.id).toSorted(), [1, 2, 4]);
+});
+test('toSorted оролтыг өөрчлөхгүй', () => { const d = data(); P.sortByDate(d); eq(d.map(p => p.id), [1, 2]); });
 test('bugs', () => { eq(B.averageLikes([]), 0); eq(B.mostLiked(data()).id, 1); const d = data(); B.removeById(d, 1); eq(d.length, 2); });
 // Өөрийн 5 шинэ тест
 test('[нэмэлт] хоосон массив', () => { eq(P.sortByLikes([]), []); eq(P.titles([]), []); eq(P.uniqueTags([]), []); });

@@ -35,19 +35,23 @@ export class Album {
   }
 }
 
-// like >= 3 болмогц автоматаар онцолно
+// FeaturedAlbum: like хамгийн олонтой 3 зургийг (like > 0) автоматаар онцолно
 export class FeaturedAlbum extends Album {
+  static LIMIT = 3;
   #featured = new Set();
-  constructor(photos = []) {
-    super(photos);
-    this.photos.filter(p => p.likes >= 3).forEach(p => this.#featured.add(p.id));
+  #refresh() {
+    this.#featured = new Set(
+      this.photos
+        .filter(p => p.likes > 0)
+        .toSorted((a, b) => b.likes - a.likes || a.id - b.id)
+        .slice(0, FeaturedAlbum.LIMIT)
+        .map(p => p.id)
+    );
   }
-  like(id) {
-    const likes = super.like(id);
-    if (likes >= 3) this.#featured.add(id);
-    return likes;
-  }
-  remove(id) { this.#featured.delete(id); return super.remove(id); }
+  constructor(photos = []) { super(photos); this.#refresh(); }
+  add(photo) { const p = super.add(photo); this.#refresh(); return p; }
+  like(id) { const likes = super.like(id); this.#refresh(); return likes; }
+  remove(id) { const ok = super.remove(id); this.#refresh(); return ok; }
   isFeatured(id) { return this.#featured.has(id); }
   get featured() { return this.photos.filter(p => this.#featured.has(p.id)); }
 }

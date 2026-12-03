@@ -145,6 +145,7 @@
       </div>
     </section>
 
+
     <!-- ЛАБ 10: ЗУРГИЙН САН (Album class) -->
     <section id="album" class="album-section card">
       <h3>📷 Зургийн сан</h3>
@@ -178,6 +179,11 @@
             <input type="date" id="pDate" aria-describedby="pDate-error" required>
             <span class="form-error" id="pDate-error" role="alert"></span>
           </div>
+         <div class="form-control">
+  <label for="pFile">Зураг (файлаас сонгох, заавал биш):</label>
+  <input type="file" id="pFile" accept="image/*" aria-describedby="pFile-error">
+  <span class="form-error" id="pFile-error" role="alert"></span>
+</div>
         </div>
         <div class="form-actions">
           <button class="btn btn-success" type="submit">Зураг нэмэх</button>
@@ -277,10 +283,10 @@
       <p class="widget-desc">Клубийн үйл ажиллагааны видео бичлэг:</p>
       
       <div class="video-container" style="margin-top: 1rem;">
-        <video controls poster="img/photo1.jpg" width="100%">
+        <video controls poster="img2/photo1.jpg" width="100%">
           <source src="video2/clip.mp4" type="video/mp4">
-          <source src="video/clip.webm" type="video/webm">
-          <track src="video/clip.mn.vtt" kind="subtitles" srclang="mn" label="Монгол хадмал" default>
+          <source src="video2/clip.webm" type="video/webm">
+          <track src="video2/clip.mn.vtt" kind="subtitles" srclang="mn" label="Монгол хадмал" default>
           Таны хөтөч видео элемент дэмжихгүй байна.
         </video>
       </div>

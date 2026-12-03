@@ -97,3 +97,12 @@ function validateDate(value) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(v) || isNaN(d.getTime())) return _result(false, v, 'Огноо буруу байна.');
   return _result(true, v, '');
 }
+
+function validateImageUrl(value) {
+  const v = String(value == null ? '' : value).trim();
+  if (v === '') return _result(true, v, '');   // заавал биш
+  if (!/^(https?:\/\/|img2?\/)\S+$/i.test(v)) {
+    return _result(false, v, 'URL нь https:// эсвэл img2/ -ээр эхлэх ёстой.');
+  }
+  return _result(true, v, '');
+}
